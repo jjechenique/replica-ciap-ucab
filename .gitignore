@@ -1,0 +1,24 @@
+# 🔒 ARCHIVOS CONFIDENCIALES - NO SUBIR A GIT
+config.js
+.env
+.env.local
+.env.production
+
+# 📁 DIRECTORIOS TEMPORALES
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 📄 LOGS Y BACKUPS
+*.log
+*.backup
+*.tmp
+
+# 🔑 CLAVES Y TOKENS
+api-keys.txt
+credentials.json
+secrets/
+
+# NOTA: El archivo config.js contiene credenciales de Zendesk
+# NUNCA subir este archivo a repositorios públicos

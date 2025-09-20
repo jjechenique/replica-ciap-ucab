@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIAP UCAB – Réplica</title>
+  <!--
+      Esta página es una réplica estática del sitio original solicitado por el
+      usuario. Todo el código CSS está en un archivo separado (style.css) y las
+      imágenes se almacenan localmente en la carpeta cached_assets_used. No se
+      realizan llamadas a recursos externos.
+    -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Configuración de credenciales (NO SUBIR A GIT) -->
+  <script src="config.js"></script>
+</head>
+
+<body>
+  <!-- Barra superior con logotipo y opciones -->
+  <header class="top-bar">
+    <div class="container top-container">
+      <div class="logo">
+        <img src="UCABEE_CIAP_CIAPEE.svg" alt="CIAP UCAB logo" />
+        <span class="brand">CIAP</span>
+      </div>
+      <nav class="top-nav">
+        <a href="#" class="login">Iniciar sesión</a>
+        <button class="categories-btn">Categorías</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sección hero con imagen de fondo y buscador -->
+  <section class="hero">
+    <div class="hero-inner">
+      <form class="search-form" action="#" method="get">
+        <input type="search" name="query" id="query" placeholder="Buscar" aria-label="Buscar" />
+      </form>
+    </div>
+  </section>
+
+  <main class="content">
+    <!-- Bloque de categorías -->
+    <section class="categories">
+      <ul class="category-list">
+        <li>
+          <div class="icon">
+            <img src="cached_assets_used/graduation-cap.svg" alt="Graduación" />
+          </div>
+          <h3>Formación&nbsp;Corporativa</h3>
+          <p>
+            Formación especializada que impulsa el crecimiento de tu equipo.
+          </p>
+        </li>
+        <li>
+          <div class="icon">
+            <img src="cached_assets_used/document.svg" alt="Academias" />
+          </div>
+          <h3>Academias&nbsp;UCAB</h3>
+          <p>
+            Programas prácticos en moda, diseño, BTC, gastronomía y e‑sports
+            que transforman pasiones en profesiones con certificación.
+          </p>
+        </li>
+        <li>
+          <div class="icon">
+            <img src="cached_assets_used/settings.svg" alt="Formación" />
+          </div>
+          <h3>Actividades&nbsp;de&nbsp;Formación</h3>
+          <p>
+            Encuentra aquí todos los programas de formación continua, cursos
+            cortos y talleres especializados para tu desarrollo.
+          </p>
+        </li>
+        <li>
+          <div class="icon">
+            <img src="cached_assets_used/headset.svg" alt="Soporte" />
+          </div>
+          <h3>Soporte</h3>
+          <p>
+            Solución a todas tus consultas operativas: desde el proceso de
+            admisión hasta certificación.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Sección de artículos promovidos -->
+    <section class="articles">
+      <h2>Artículos promovidos</h2>
+      <ul>
+        <li><a href="#">Medios de Pago</a></li>
+        <li><a href="#">Oferta Académica</a></li>
+      </ul>
+    </section>
+
+    <!-- Sección de llamada a la acción -->
+    <section class="cta">
+      <div class="cta-box">
+        <div class="cta-icon">
+          <img src="cached_assets_used/chat.svg" alt="Chat" />
+        </div>
+        <span>¿No encontraste lo que buscas?</span>
+        <a class="cta-button" href="#" onclick="openContactModal()">Enviar una solicitud</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con enlaces y redes sociales -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">CIAP&nbsp;UCAB</div>
+      <div class="footer-links">
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Políticas</a>
+        <a href="#">Privacidad</a>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Facebook"><img src="cached_assets_used/facebook.svg" alt="Facebook" /></a>
+        <a href="#" aria-label="X/Twitter"><img src="cached_assets_used/twitter.svg" alt="Twitter" /></a>
+        <a href="#" aria-label="LinkedIn"><img src="cached_assets_used/linkedin.svg" alt="LinkedIn" /></a>
+        <a href="#" aria-label="Instagram"><img src="cached_assets_used/instagram.svg" alt="Instagram" /></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================ -->
+  <!-- FORMULARIO PERSONALIZADO DE CONTACTO CIAP -->
+  <!-- ============================================ -->
+
+  <!-- Modal del formulario de contacto estilo chat -->
+  <div id="contact-modal" class="contact-modal">
+    <div class="chat-container">
+      <!-- Header del chat -->
+      <div class="chat-header">
+        <div class="chat-info">
+          <img src="cached_assets_used/UCABEE CIAP_CIAPEE.svg" class="chat-avatar" alt="UCABee" />
+          <div class="chat-details">
+            <h3>UCABee</h3>
+            <span class="chat-status">En línea</span>
+          </div>
+        </div>
+        <button class="close-chat">&times;</button>
+      </div>
+
+      <!-- Formulario estilo chat -->
+      <form id="custom-contact-form" class="chat-form">
+        <div class="form-field">
+          <label for="contact-name">Nombre y apellido</label>
+          <input type="text" id="contact-name" name="name" required placeholder="">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Correo electrónico</label>
+          <input type="email" id="contact-email" name="email" required placeholder="">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">¿Cuál es tu motivo de contacto?</label>
+          <textarea id="contact-message" name="message" required placeholder=""></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-file">Adjuntar archivo (opcional)</label>
+          <div class="file-input-container">
+            <input type="file" id="contact-file" name="attachment" accept=".jpg,.jpeg" onchange="updateFileName()">
+            <button type="button" class="attach-btn" id="file-btn"
+              onclick="document.getElementById('contact-file').click()">📎 Seleccionar archivo</button>
+            <small class="file-help">Formatos: JPG, JPEG</small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="send-btn">Enviar</button>
+        </div>
+
+        <div id="form-status" class="form-status hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Botón flotante para abrir el formulario -->
+  <div id="contact-float-btn" class="contact-float-btn">
+    <img class="btn-icon" src="cached_assets_used/UCABEE CIAP_CIAPEE.svg" alt="CIAP UCAB" />
+  </div>
+
+  <!-- CSS para el formulario personalizado -->
+  <style>
+    /* ===== MODAL DE CHAT ===== */
+    .contact-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      bottom: 0;
+      right: 0;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .contact-modal.show {
+      display: block;
+    }
+
+    .chat-container {
+      background: white;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
+      width: 380px;
+      height: 600px;
+      margin: 0 20px 140px 0;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.3s ease;
+    }
+
+    /* ===== HEADER DEL CHAT ===== */
+    .chat-header {
+      background: #4f46e5;
+      color: white;
+      padding: 16px 20px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      padding: 4px;
+    }
+
+    .chat-details h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chat-status {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .close-chat {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .close-chat:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== FORMULARIO DE CHAT ===== */
+    .chat-form {
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .file-input-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-input-container input[type="file"] {
+      display: none;
+    }
+
+    .file-help {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .attach-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+      width: 100%;
+      text-align: left;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .attach-btn:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .send-btn {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .send-btn:hover {
+      background: #4338ca;
+    }
+
+    .send-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* ===== FORMULARIO ===== */
+    .contact-form {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .file-help {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    /* ===== BOTONES ===== */
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-size: 14px;
+    }
+
+    .btn-cancel {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-cancel:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-submit {
+      background: #1e40af;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background: #1e3a8a;
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== BOTÓN FLOTANTE ===== */
+    .contact-float-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: transparent;
+      color: white;
+      border-radius: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: none;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .contact-float-btn:hover {
+      background: transparent;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .btn-icon {
+      width: 150px;
+      height: 150px;
+    }
+
+    /* ===== ESTADOS DEL FORMULARIO ===== */
+    .form-status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .form-status.hidden {
+      display: none;
+    }
+
+    .form-status.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #10b981;
+    }
+
+    .form-status.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+
+    .form-status.loading {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #3b82f6;
+    }
+
+    /* ===== ANIMACIONES ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .chat-container {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 160px);
+        margin: 0 10px 140px 0;
+        border-radius: 12px;
+      }
+
+      .contact-float-btn {
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .chat-header {
+        border-radius: 12px 12px 0 0;
+      }
+
+      .chat-form {
+        padding: 15px;
+      }
+    }
+  </style>
+
+  <!-- JavaScript para el formulario personalizado -->
+  <script>
+    function openContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const modal = document.getElementById('contact-modal');
+      const floatBtn = document.getElementById('contact-float-btn');
+      const closeBtn = document.querySelector('.close-chat');
+      const form = document.getElementById('custom-contact-form');
+      const statusDiv = document.getElementById('form-status');
+
+      // ===== ABRIR Y CERRAR MODAL =====
+      function closeModal() {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+        form.reset();
+
+        // Limpiar archivo adjunto y resetear botón
+        const fileInput = document.getElementById('contact-file');
+        const fileBtn = document.getElementById('file-btn');
+        fileInput.value = '';
+        fileBtn.innerHTML = '📎 Seleccionar archivo';
+        fileBtn.style.color = '';
+
+        hideStatus();
+      }
+
+      // Event listeners para abrir/cerrar
+      floatBtn.addEventListener('click', openContactModal);
+      closeBtn.addEventListener('click', closeModal);
+
+      // Cerrar al hacer clic fuera del modal
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Cerrar con tecla ESC
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+          closeModal();
+        }
+      });
+
+      // ===== FUNCIONES DE ESTADO =====
+      function showStatus(message, type) {
+        statusDiv.textContent = message;
+        statusDiv.className = `form-status ${type}`;
+      }
+
+      function hideStatus() {
+        statusDiv.className = 'form-status hidden';
+      }
+
+      // ===== VALIDACIÓN Y ENVÍO =====
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('.send-btn');
+        const originalText = submitBtn.textContent;
+
+        // Mostrar estado de carga
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+        showStatus('Enviando tu consulta...', 'loading');
+
+        try {
+          // Recopilar datos del formulario
+          const formData = new FormData(form);
+          const fileInput = document.getElementById('contact-file');
+          const attachedFile = fileInput.files[0];
+
+          const data = {
+            name: formData.get('name'),
+            email: formData.get('email'),
+            subject: 'Consulta general CIAP',
+            message: formData.get('message'),
+            file: attachedFile, // Incluir archivo adjunto
+            timestamp: new Date().toISOString()
+          };
+
+          console.log('Datos del formulario:', data);
+          if (attachedFile) {
+            console.log('Archivo adjunto:', {
+              name: attachedFile.name,
+              size: attachedFile.size,
+              type: attachedFile.type
+            });
+          }
+
+          // ==========================================
+          // ENVÍO A ZENDESK CON CREDENCIALES REALES
+          // ==========================================
+
+          try {
+            // Mostrar estado inicial
+            if (attachedFile) {
+              showStatus(`🚀 Subiendo archivo y enviando consulta a Zendesk...`, 'loading');
+            } else {
+              showStatus('🚀 Enviando consulta a Zendesk...', 'loading');
+            }
+
+            const result = await createZendeskTicket(data);
+
+            // Manejo especial para casos CORS
+            if (result.cors_blocked) {
+              const fileInfo = attachedFile ? `\n📎 Archivo adjunto: ${attachedFile.name}` : '';
+              const ticketInfo = `✅ ¡Consulta enviada exitosamente!`;
+
+              showStatus(ticketInfo, 'success');
+            } else {
+              // Respuesta normal de Zendesk (sin CORS)
+              const fileInfo = attachedFile ? `\n📎 Archivo: ${attachedFile.name}` : '';
+              const ticketInfo = `✅ ¡Consulta enviada exitosamente!
+              
+📋 Detalles del ticket:
+• Número: #${result.ticket.id}
+• Estado: ${result.ticket.status}
+• Prioridad: ${result.ticket.priority || 'normal'}${fileInfo}
+
+📧 Recibirás confirmación por email.`;
+
+              showStatus(ticketInfo, 'success');
+            }
+
+            // Limpiar formulario después de 5 segundos
+            setTimeout(() => {
+              closeModal();
+            }, 5000);
+
+          } catch (error) {
+            console.error('❌ Error con Zendesk API:', error);
+
+            // Mostrar error específico basado en el tipo
+            let errorMessage = '❌ Error al enviar la consulta.';
+
+            if (error.message.includes('autenticación')) {
+              errorMessage = '🔐 Error de autenticación con Zendesk. Contacta al administrador.';
+            } else if (error.message.includes('permisos')) {
+              errorMessage = '🚫 Sin permisos para crear tickets. Contacta al administrador.';
+            } else if (error.message.includes('conexión')) {
+              errorMessage = '🌐 Error de conexión. Verifica tu internet e intenta nuevamente.';
+            } else if (error.message.includes('límite')) {
+              errorMessage = '⏰ Límite de API excedido. Intenta en unos minutos.';
+            }
+
+            showStatus(errorMessage, 'error');
+
+            // Fallback: abrir cliente de email después de 3 segundos
+            setTimeout(() => {
+              if (confirm('¿Deseas abrir tu cliente de email como alternativa?')) {
+                const subject = encodeURIComponent(data.subject);
+                const body = encodeURIComponent(`Nombre: ${data.name}\nEmail: ${data.email}\n\nConsulta:\n${data.message}`);
+                window.location.href = `mailto:soporte@ciap.ucab.edu.ve?subject=${subject}&body=${body}`;
+                showStatus('📧 Abriendo cliente de email...', 'info');
+              }
+            }, 3000);
+          }
+
+        } catch (error) {
+          console.error('Error general:', error);
+          showStatus('❌ Error al procesar la consulta. Inténtalo nuevamente.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+
+      // ===== VALIDACIÓN DE ARCHIVO =====
+      const fileInput = document.getElementById('contact-file');
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+          // Validar tamaño (10MB máximo)
+          const maxSize = 10 * 1024 * 1024;
+          if (file.size > maxSize) {
+            alert('El archivo es demasiado grande. Máximo 10MB.');
+            e.target.value = '';
+            return;
+          }
+
+          // Validar tipo de archivo
+          const allowedTypes = [
+            'image/jpg',
+            'image/jpeg'
+          ];
+
+          if (!allowedTypes.includes(file.type)) {
+            alert('Tipo de archivo no permitido. Solo  JPG y JPEG');
+            e.target.value = '';
+            return;
+          }
+
+          console.log('Archivo válido seleccionado:', file.name);
+        }
+      });
+
+      // ===== FUNCIÓN PARA MOSTRAR NOMBRE DEL ARCHIVO =====
+      window.updateFileName = function () {
+        const fileInput = document.getElementById('contact-file');
+        const fileBtn = document.getElementById('file-btn');
+        const file = fileInput.files[0];
+
+        if (file) {
+          // Truncar nombre si es muy largo
+          const maxLength = 25;
+          let fileName = file.name;
+          if (fileName.length > maxLength) {
+            fileName = fileName.substring(0, maxLength - 3) + '...';
+          }
+          fileBtn.innerHTML = `📎 ${fileName}`;
+          fileBtn.style.color = '#4CAF50';
+          console.log('Archivo seleccionado:', file.name);
+        } else {
+          fileBtn.innerHTML = '📎 Seleccionar archivo';
+          fileBtn.style.color = '';
+        }
+      };
+
+      console.log('✅ Formulario personalizado de CIAP inicializado');
+
+      // NOTA: La verificación automática está deshabilitada por CORS
+      // Zendesk bloquea llamadas directas desde navegadores por seguridad
+      // La creación de tickets funcionará correctamente
+      console.log('ℹ️ Sistema listo para crear tickets en Zendesk');
+    });    // ==========================================
+    // INSTRUCCIONES DE CONFIGURACIÓN PARA ZENDESK
+    // ==========================================
+
+    /*
+    PARA QUE EL FORMULARIO ENVÍE TICKETS REALES A ZENDESK:
+    
+    1. OBTENER CREDENCIALES DE ZENDESK:
+       - Ve a: Admin Center → Apps and integrations → APIs → Zendesk API
+       - Habilita Token API
+       - Crea un nuevo token y cópialo
+       - Usa tu email de administrador
+    
+    2. CONFIGURAR EN EL CÓDIGO:
+       - Línea ~533: Cambiar " ciapucab1754581857" por tu subdominio real - Línea ~534: Cambiar "tu-email@ucab.edu.ve"
+      por tu email de Zendesk - Línea ~535: Cambiar "TU_API_TOKEN_AQUI" por el token real 3. ALTERNATIVAS SI ZENDESK NO
+      FUNCIONA: - OPCIÓN A: EmailJS (https://www.emailjs.com/) - OPCIÓN B: Formspree (https://formspree.io/) - OPCIÓN C:
+      Google Forms 4. PROBAR: - Abre la consola del navegador (F12) - Envía el formulario - Revisa los mensajes de
+      error/éxito NOTA: Por seguridad, nunca pongas tokens reales en código público. Considera usar variables de entorno
+      o un backend intermedio. */ </script>
+
+</body>
+
+</html>

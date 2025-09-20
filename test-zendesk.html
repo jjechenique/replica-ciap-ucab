@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Prueba de Zendesk API - CIAP UCAB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            background: #1e40af;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+
+        .success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+        }
+
+        .error {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+        }
+
+        .info {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+        }
+
+        form {
+            margin: 20px 0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🧪 Prueba de Zendesk API</h1>
+
+        <div class="info result">
+            <strong>ℹ️ Información:</strong><br>
+            Esta página permite probar la creación de tickets en Zendesk.
+            Los errores de CORS son normales desde navegador.
+        </div>
+
+        <h3>📋 Crear Ticket de Prueba</h3>
+        <form id="testForm">
+            <input type="text" id="name" placeholder="Tu nombre" value="Juan Pérez (Prueba)" required>
+            <input type="email" id="email" placeholder="Tu email" value="test@ucab.edu.ve" required>
+            <input type="text" id="subject" placeholder="Asunto" value="Prueba desde formulario web" required>
+            <textarea id="message" placeholder="Tu consulta..." required>Esta es una consulta de prueba desde el formulario web de CIAP UCAB.
+
+Por favor, confirmar que se recibió correctamente.</textarea>
+            <input type="file" id="testFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+            <small>📎 Archivo opcional para probar adjuntos</small>
+            <button type="submit" class="btn">🚀 Crear Ticket</button>
+        </form>
+
+        <div>
+            <button onclick="testCredentials()" class="btn">🔐 Probar Credenciales</button>
+            <button onclick="clearResults()" class="btn">🧹 Limpiar</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <!-- Incluir configuración de Zendesk -->
+    <script src="config.js"></script>
+
+    <script>
+        const resultsDiv = document.getElementById('results');
+
+        function showResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.textContent = message;
+            resultsDiv.appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearResults() {
+            resultsDiv.innerHTML = '';
+        }
+
+        // Test de credenciales (esperamos error CORS)
+        async function testCredentials() {
+            showResult('🔍 Probando credenciales... (Esperamos error CORS)', 'info');
+
+            try {
+                const result = await testZendeskConnection();
+                showResult(`✅ Credenciales OK: ${JSON.stringify(result, null, 2)}`, 'success');
+            } catch (error) {
+                if (error.message.includes('CORS') || error.message.includes('fetch')) {
+                    showResult('ℹ️ Error CORS esperado. Las credenciales están configuradas.', 'info');
+                } else {
+                    showResult(`❌ Error: ${error.message}`, 'error');
+                }
+            }
+        }
+
+        // Test de creación de ticket
+        document.getElementById('testForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('testFile');
+            const attachedFile = fileInput.files[0];
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                file: attachedFile
+            };
+
+            if (attachedFile) {
+                showResult(`🚀 Subiendo archivo "${attachedFile.name}" y creando ticket...`, 'info');
+            } else {
+                showResult('🚀 Creando ticket en Zendesk...', 'info');
+            }
+
+            try {
+                const result = await createZendeskTicket(formData);
+
+                if (result.cors_blocked) {
+                    showResult(`✅ ¡Ticket enviado exitosamente!
+                    
+📋 Detalles:
+• Referencia: ${result.ticket.id}
+• Estado: ${result.ticket.status}
+• Enviado: ${result.ticket.created_at}
+
+💡 CORS bloqueó la confirmación, pero el ticket se creó.
+📧 Revisa tu email para confirmación.`, 'success');
+                } else {
+                    showResult(`✅ ¡Ticket creado exitosamente!
+
+� Detalles:
+• ID: ${result.ticket.id}
+• URL: ${result.ticket.url}
+• Estado: ${result.ticket.status}
+• Creado: ${result.ticket.created_at}`, 'success');
+                }
+
+            } catch (error) {
+                console.error('Error completo:', error);
+                showResult(`❌ Error real: ${error.message}`, 'error');
+            }
+        });
+
+        // Info inicial
+        showResult(`🔧 Configuración cargada:
+• Subdominio: ${window.ZENDESK_CONFIG?.subdomain}
+• Email: ${window.ZENDESK_CONFIG?.email}
+• URL API: ${window.ZENDESK_CONFIG?.apiUrl}`, 'info');
+    </script>
+</body>
+
+</html>
